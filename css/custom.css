@@ -1340,6 +1340,15 @@ footer {
   border-radius: 3px;
 }
 
+/* A bold-only ingredient line ("**Fish masala**") is a group sub-heading:
+   no checkbox, flush left, a little space above. */
+.ingredient-list li:has(> strong:only-child) {
+  padding-left: 0;
+  margin-top:   0.5rem;
+}
+.ingredient-list li:has(> strong:only-child)::before { display: none; }
+.ingredient-list li:first-child:has(> strong:only-child) { margin-top: 0; }
+
 .recipe-instructions {
   flex:      1;
   min-width: 0;
